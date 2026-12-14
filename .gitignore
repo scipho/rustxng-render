@@ -1,0 +1,4 @@
+bin/
+app-test/
+settings.toml
+Caddyfile
