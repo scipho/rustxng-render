@@ -3,11 +3,11 @@
 #
 # Why not the official image: ghcr.io/sahenjp/rustxng stops at 0.31.2
 # (checked 2026-12-14; latest == 0.31.2) while binary releases are at
-# 0.40.1. We install the pinned release binary and verify its checksum.
+# 0.41.0. We install the pinned release binary and verify its checksum.
 FROM debian:bookworm-slim
 
-ARG RUSTXNG_VERSION=0.40.1
-ARG RUSTXNG_SHA256=b9e2b579ca768758e711dc31e12861910f697ae03bf916823aba257f62dc91b4
+ARG RUSTXNG_VERSION=0.41.0
+ARG RUSTXNG_SHA256=5a819cfc4341eff9e4528811a8e6002d0d161a0940c1c1f4102399b46079e64a
 
 RUN apt-get update \
  && apt-get install --no-install-recommends -y ca-certificates curl poppler-utils \

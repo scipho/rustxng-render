@@ -9,7 +9,7 @@ Bearer token，該路徑由 RustXNG 的 `mcp.auth_token` 把關）。
 ## 為什麼不用官方 image
 
 `ghcr.io/sahenjp/rustxng` 只到 0.31.2（2026-12-14 查證，`latest` == 0.31.2），
-binary release 已到 0.40.1。本包在 build 時下載官方 release 的 musl 靜態
+binary release 已到 0.41.0。本包在 build 時下載官方 release 的 musl 靜態
 binary 並驗 SHA-256，版本固定在 Dockerfile 的 `RUSTXNG_VERSION`。
 
 ## Render 部署步驟
