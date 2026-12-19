@@ -7,8 +7,8 @@
 # pinned release binary from there and verify its checksum.
 FROM debian:bookworm-slim
 
-ARG RUSTXNG_VERSION=0.70.1
-ARG RUSTXNG_SHA256=63b8eeec6d205b866f5241d0688379156660bb52be547773c5888d10767ea1d3
+ARG RUSTXNG_VERSION=1.0.0
+ARG RUSTXNG_SHA256=2a8f702659f24f998b0d4cff1154f4d13bc4b2b52fd20fc7234696d4d058db24
 
 RUN apt-get update \
  && apt-get install --no-install-recommends -y ca-certificates curl poppler-utils \

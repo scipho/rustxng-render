@@ -11,10 +11,10 @@ Bearer token，該路徑由 RustXNG 的 `mcp.auth_token` 把關）。
 RustXNG 上游已從 `sahenjp/rustxng` 搬到 `RustXNG/RustXNG` 組織倉庫，
 舊倉庫改名 `sahenjp/RustXNG-old` 並封存，其 release 下載網址已回 404
 （2026-12-18 查證），照舊版 Dockerfile build 會直接失敗。本包已改釘
-`RustXNG/RustXNG` 的 v0.70.1（2026-12-17 發布；同日另有 0.50.1、0.60.1、
-0.70.0），build 時下載官方 release 的 musl 靜態 binary 並驗 SHA-256，
+`RustXNG/RustXNG` 的 v1.0.0（2026-12-19 發布，首個 stable 版；HTTP API、
+MCP 契約與設定 schema 凍結），build 時下載官方 release 的 musl 靜態 binary 並驗 SHA-256，
 版本固定在 Dockerfile 的 `RUSTXNG_VERSION`。上游 README 另有官方 image
-`ghcr.io/rustxng/rustxng:0.70.1`，本包維持 binary 路線，未查證該 image。
+`ghcr.io/rustxng/rustxng` 官方 image，本包維持 binary 路線，未查證該 image。
 
 ## Render 部署步驟
 
@@ -37,19 +37,20 @@ RustXNG 上游已從 `sahenjp/rustxng` 搬到 `RustXNG/RustXNG` 組織倉庫，
 - 機房 IP：`standard` profile 用 API／RSS 端點，較不怕擋；`full` 抓 HTML
   從機房 IP 出去容易被擋或跳 CAPTCHA。
 - 上游組織倉庫 `RustXNG/RustXNG` 2026-10-18 建立，版本推進極快
-  （2026-12-17 一天內 0.41.0 → 0.70.1）；更新時改 Dockerfile 的版本與
+  （2026-12-17 一天內 0.41.0 → 0.70.1，12-19 到 1.0.0）；更新時改 Dockerfile 的版本與
   SHA-256，重新部署並重跑 verify.sh。
 - basic auth 是單一共用密碼，適合個人自用；要多人或更強認證，
   在前面再加 Cloudflare Access 之類的閘道。
 
-## 本機實測（2026-12-18，v0.70.1，同一 entrypoint）
+## 本機實測（2026-12-19，v1.0.0，同一 entrypoint）
 
-通過：binary SHA-256 與官方 .sha256 相符、`--version` 為 0.70.1；
+通過：binary SHA-256 與官方 .sha256 相符、`--version` 為 1.0.0；
 RustXNG 只聽 127.0.0.1:29483、Caddy 對外；未認證打 `/`、`/readyz`、
 `/search`、`/stats`、`/config` 全 401，`/healthz` 200；認證後 `/readyz`
-200；MCP 無 token 401、有 token initialize 200（serverInfo 0.70.1）；
-standard profile 35 引擎。設定格式（`[mcp] http/auth_token/allowed_hosts`）
-與 CLI 參數（`--profile/--config/--bind/--port`）與 0.41.0 相容，
+200（settings_schema_version 1）；MCP 無 token 401、有 token initialize
+200（serverInfo 1.0.0）；standard profile 35 引擎。設定格式
+（`[mcp] http/auth_token/allowed_hosts`）與 CLI 參數
+（`--profile/--config/--bind/--port`）與 0.70.1 相容，
 entrypoint 與 verify.sh 不用改。
 
 未在本機驗證：真實搜尋回非空結果。本機 VM 出站必須走私有 IP 的 egress
